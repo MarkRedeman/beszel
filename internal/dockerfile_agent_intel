@@ -14,7 +14,17 @@ RUN CGO_ENABLED=0 GOGC=75 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -ldflags "-
 
 # --------------------------
 # Final image
-# Note: must cap_add: [CAP_PERFMON] and mount /dev/dri/ as volume
+#
+# The agent now reads Intel GPU metrics directly from sysfs and
+# perf_event_open, so igt-gpu-tools (intel_gpu_top) is optional.
+# It is still included as a fallback for older platforms or when
+# explicitly selected via GPU_COLLECTOR=intel_gpu_top.
+#
+# Required container configuration:
+#   cap_add: [CAP_PERFMON]          — perf_event_open for GPU utilization
+#   volumes:
+#     /dev/dri/:/dev/dri/           — DRM device access
+#     /sys:/sys:ro                  — sysfs (freq, hwmon, RAPL, DRM)
 # --------------------------
 FROM alpine:3.23
 

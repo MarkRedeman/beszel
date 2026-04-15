@@ -332,11 +332,12 @@ func TestUpdateNvtopSnapshotsKeepsDeviceAssociationWhenOrderChanges(t *testing.T
 }
 
 func TestParseCollectorPriority(t *testing.T) {
-	got := parseCollectorPriority(" nvml, nvidia-smi, intel_gpu_top, amd_sysfs, nvtop, rocm-smi, bad ")
+	got := parseCollectorPriority(" nvml, nvidia-smi, intel_gpu_top, intel_sysfs, amd_sysfs, nvtop, rocm-smi, bad ")
 	want := []collectorSource{
 		collectorSourceNVML,
 		collectorSourceNvidiaSMI,
 		collectorSourceIntelGpuTop,
+		collectorSourceIntelSysfs,
 		collectorSourceAmdSysfs,
 		collectorSourceNVTop,
 		collectorSourceRocmSMI,
@@ -1084,6 +1085,7 @@ func TestCalculateGPUAverage(t *testing.T) {
 func TestGPUCapabilitiesAndLegacyPriority(t *testing.T) {
 	// Save original PATH
 	hasAmdSysfs := (&GPUManager{}).hasAmdSysfs()
+	hasIntelSysfs := hasIntelSysfs()
 
 	tests := []struct {
 		name           string
@@ -1214,7 +1216,7 @@ echo "[]"`
 			t.Logf("nvidiaSmi: %v, rocmSmi: %v, tegrastats: %v", gotNvidiaSmi, gotRocmSmi, gotTegrastats)
 
 			wantErr := tt.wantErr
-			if hasAmdSysfs && (tt.name == "nvidia-smi not available" || tt.name == "no gpu tools available") {
+			if (hasAmdSysfs || hasIntelSysfs) && (tt.name == "nvidia-smi not available" || tt.name == "no gpu tools available") {
 				wantErr = false
 			}
 			if wantErr {
