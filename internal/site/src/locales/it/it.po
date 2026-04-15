@@ -227,7 +227,9 @@ msgid "Average system-wide CPU utilization"
 msgstr "Utilizzo medio della CPU a livello di sistema"
 
 #. placeholder {0}: gpu.n
+#. placeholder {0}: npu.n
 #: src/components/routes/system/charts/gpu-charts.tsx
+#: src/components/routes/system/charts/npu-charts.tsx
 msgid "Average utilization of {0}"
 msgstr "Utilizzo medio di {0}"
 
@@ -1046,6 +1048,7 @@ msgid "Max 1 min"
 msgstr ""
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/routes/system/charts/npu-charts.tsx
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1139,6 +1142,14 @@ msgstr "Nessun sistema trovato."
 #: src/components/routes/settings/notifications.tsx
 msgid "Notifications"
 msgstr "Notifiche"
+
+#: src/components/routes/system.tsx
+msgid "NPU"
+msgstr ""
+
+#: src/lib/alerts.ts
+msgid "NPU Usage"
+msgstr ""
 
 #: src/components/login/auth-form.tsx
 msgid "OAuth 2 / OIDC support"
@@ -1300,6 +1311,7 @@ msgstr "Accensione"
 
 #: src/components/routes/system/charts/gpu-charts.tsx
 #: src/components/routes/system/charts/memory-charts.tsx
+#: src/components/routes/system/charts/npu-charts.tsx
 msgid "Precise utilization at the recorded time"
 msgstr "Utilizzo preciso al momento registrato"
 
@@ -1550,6 +1562,11 @@ msgstr "Spazio di swap utilizzato dal sistema"
 msgid "Swap Usage"
 msgstr "Utilizzo Swap"
 
+#: src/components/mode-toggle.tsx
+#: src/components/mode-toggle.tsx
+msgid "Switch theme"
+msgstr ""
+
 #: src/components/add-system.tsx
 #: src/components/alerts-history-columns.tsx
 #: src/components/containers-table/containers-table-columns.tsx
@@ -1659,8 +1676,8 @@ msgstr "A email(s)"
 
 #: src/components/mode-toggle.tsx
 #: src/components/mode-toggle.tsx
-msgid "Toggle theme"
-msgstr "Attiva/disattiva tema"
+#~ msgid "Toggle theme"
+#~ msgstr "Attiva/disattiva tema"
 
 #: src/components/add-system.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
@@ -1749,6 +1766,10 @@ msgid "Triggers when memory usage exceeds a threshold"
 msgstr "Attiva quando l'utilizzo della memoria supera una soglia"
 
 #: src/lib/alerts.ts
+msgid "Triggers when NPU usage exceeds a threshold"
+msgstr ""
+
+#: src/lib/alerts.ts
 msgid "Triggers when status switches between up and down"
 msgstr "Attiva quando lo stato passa tra up e down"
 
@@ -1823,6 +1844,9 @@ msgstr "Tempo di attività"
 #: src/components/routes/system/charts/gpu-charts.tsx
 #: src/components/routes/system/charts/gpu-charts.tsx
 #: src/components/routes/system/charts/gpu-charts.tsx
+#: src/components/routes/system/charts/npu-charts.tsx
+#: src/components/routes/system/charts/npu-charts.tsx
+#: src/components/routes/system/charts/npu-charts.tsx
 #: src/components/routes/system/cpu-sheet.tsx
 msgid "Usage"
 msgstr "Utilizzo"

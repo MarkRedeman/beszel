@@ -52,6 +52,7 @@ type SystemAlertStats struct {
 	Disk         float64                       `json:"dp"`
 	Bandwidth    [2]uint64                     `json:"b"`
 	GPU          map[string]SystemAlertGPUData `json:"g"`
+	NPU          map[string]SystemAlertNPUData `json:"npu"`
 	Temperatures map[string]float32            `json:"t"`
 	LoadAvg      [3]float64                    `json:"la"`
 	Battery      [2]uint8                      `json:"bat"`
@@ -59,6 +60,10 @@ type SystemAlertStats struct {
 }
 
 type SystemAlertGPUData struct {
+	Usage float64 `json:"u"`
+}
+
+type SystemAlertNPUData struct {
 	Usage float64 `json:"u"`
 }
 

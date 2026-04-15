@@ -62,6 +62,8 @@ func (am *AlertManager) HandleSystemAlerts(systemRecord *core.Record, data *syst
 			unit = ""
 		case "GPU":
 			val = data.Info.GpuPct
+		case "NPU":
+			val = data.Info.NpuPct
 		case "Battery":
 			if data.Stats.Battery[0] == 0 {
 				continue
@@ -234,6 +236,17 @@ func (am *AlertManager) HandleSystemAlerts(systemRecord *core.Record, data *syst
 					}
 				}
 				alert.val += maxUsage
+			case "NPU":
+				if len(stats.NPU) == 0 {
+					continue
+				}
+				maxUsage := 0.0
+				for _, npu := range stats.NPU {
+					if npu.Usage > maxUsage {
+						maxUsage = npu.Usage
+					}
+				}
+				alert.val += maxUsage
 			case "Battery":
 				alert.val += float64(stats.Battery[0])
 			default:
@@ -312,7 +325,7 @@ func (am *AlertManager) sendSystemAlert(alert SystemAlertData) {
 
 	// make title alert name lowercase if not CPU or GPU
 	titleAlertName := alert.name
-	if titleAlertName != "CPU" && titleAlertName != "GPU" {
+	if titleAlertName != "CPU" && titleAlertName != "GPU" && titleAlertName != "NPU" {
 		titleAlertName = strings.ToLower(titleAlertName)
 	}
 

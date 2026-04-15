@@ -341,6 +341,25 @@ func (rm *RecordManager) AverageSystemStats(db dbx.Builder, records RecordIds) *
 				sum.GPUData[id] = gpu
 			}
 		}
+
+		// Accumulate NPU data
+		if stats.NPUData != nil {
+			if sum.NPUData == nil {
+				sum.NPUData = make(map[string]system.NPUData, len(stats.NPUData))
+			}
+			for id, value := range stats.NPUData {
+				npu, ok := sum.NPUData[id]
+				if !ok {
+					npu = system.NPUData{Name: value.Name}
+				}
+				npu.Temperature += value.Temperature
+				npu.MemoryUsed += value.MemoryUsed
+				npu.MemoryTotal += value.MemoryTotal
+				npu.Usage += value.Usage
+				npu.Count += value.Count
+				sum.NPUData[id] = npu
+			}
+		}
 	}
 
 	// Compute averages in place
@@ -425,6 +444,19 @@ func (rm *RecordManager) AverageSystemStats(db dbx.Builder, records RecordIds) *
 				}
 
 				sum.GPUData[id] = gpu
+			}
+		}
+
+		// Average NPU data
+		if sum.NPUData != nil {
+			for id := range sum.NPUData {
+				npu := sum.NPUData[id]
+				npu.Temperature = twoDecimals(npu.Temperature / count)
+				npu.MemoryUsed = twoDecimals(npu.MemoryUsed / count)
+				npu.MemoryTotal = twoDecimals(npu.MemoryTotal / count)
+				npu.Usage = twoDecimals(npu.Usage / count)
+				npu.Count = twoDecimals(npu.Count / count)
+				sum.NPUData[id] = npu
 			}
 		}
 

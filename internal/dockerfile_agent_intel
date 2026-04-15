@@ -24,7 +24,12 @@ RUN CGO_ENABLED=0 GOGC=75 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -ldflags "-
 #   cap_add: [CAP_PERFMON]          — perf_event_open for GPU utilization
 #   volumes:
 #     /dev/dri/:/dev/dri/           — DRM device access
-#     /sys:/sys:ro                  — sysfs (freq, hwmon, RAPL, DRM)
+#     /sys:/sys:ro                  — sysfs (freq, hwmon, RAPL, DRM, NPU)
+#
+# NPU monitoring:
+#   Intel NPUs (intel_vpu driver) are auto-detected via
+#   /sys/bus/pci/drivers/intel_vpu/. The /sys volume mount
+#   above is sufficient. No additional tools are needed.
 # --------------------------
 FROM alpine:3.23
 

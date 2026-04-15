@@ -249,6 +249,27 @@ func (a *Agent) getSystemStats(cacheTimeMs uint16) system.Stats {
 		}
 	}
 
+	// NPU data
+	if a.npuManager != nil {
+		// reset high npu percent
+		a.systemInfo.NpuPct = 0
+		if npuData := a.npuManager.GetCurrentData(); len(npuData) > 0 {
+			systemStats.NPUData = npuData
+
+			// add temperatures
+			if systemStats.Temperatures == nil {
+				systemStats.Temperatures = make(map[string]float64, len(npuData))
+			}
+			for _, npu := range npuData {
+				if npu.Temperature > 0 {
+					systemStats.Temperatures[npu.Name] = npu.Temperature
+				}
+				// update high npu percent for dashboard
+				a.systemInfo.NpuPct = max(a.systemInfo.NpuPct, npu.Usage)
+			}
+		}
+	}
+
 	// update system info
 	a.systemInfo.ConnectionType = a.connectionManager.ConnectionType
 	a.systemInfo.Cpu = systemStats.Cpu

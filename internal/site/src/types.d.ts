@@ -67,6 +67,8 @@ export interface SystemInfo {
 	p?: boolean
 	/** highest gpu utilization */
 	g?: number
+	/** highest npu utilization */
+	np?: number
 	/** dashboard display temperature */
 	dt?: number
 	/** operating system */
@@ -146,6 +148,8 @@ export interface SystemStats {
 	efs?: Record<string, ExtraFsStats>
 	/** GPU data */
 	g?: Record<string, GPUData>
+	/** NPU data */
+	npu?: Record<string, NPUData>
 	/** battery percent and state */
 	bat?: [number, BatteryState]
 	/** network interfaces [upload bytes, download bytes, total upload bytes, total download bytes] */
@@ -167,6 +171,17 @@ export interface GPUData {
 	pp?: number
 	/** engines */
 	e?: Record<string, number>
+}
+
+export interface NPUData {
+	/** name */
+	n: string
+	/** memory used (mb) */
+	mu?: number
+	/** memory total (mb) */
+	mt?: number
+	/** usage (%) */
+	u: number
 }
 
 export interface ExtraFsStats {

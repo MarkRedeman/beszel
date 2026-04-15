@@ -227,7 +227,9 @@ msgid "Average system-wide CPU utilization"
 msgstr "Rendszerszintű CPU átlagos kihasználtság"
 
 #. placeholder {0}: gpu.n
+#. placeholder {0}: npu.n
 #: src/components/routes/system/charts/gpu-charts.tsx
+#: src/components/routes/system/charts/npu-charts.tsx
 msgid "Average utilization of {0}"
 msgstr "{0} átlagos kihasználtsága"
 
@@ -1046,6 +1048,7 @@ msgid "Max 1 min"
 msgstr "Maximum 1 perc"
 
 #: src/components/containers-table/containers-table-columns.tsx
+#: src/components/routes/system/charts/npu-charts.tsx
 #: src/components/routes/system/info-bar.tsx
 #: src/components/systemd-table/systemd-table-columns.tsx
 #: src/components/systemd-table/systemd-table.tsx
@@ -1139,6 +1142,14 @@ msgstr "Nem található rendszer."
 #: src/components/routes/settings/notifications.tsx
 msgid "Notifications"
 msgstr "Értesítések"
+
+#: src/components/routes/system.tsx
+msgid "NPU"
+msgstr ""
+
+#: src/lib/alerts.ts
+msgid "NPU Usage"
+msgstr ""
 
 #: src/components/login/auth-form.tsx
 msgid "OAuth 2 / OIDC support"
@@ -1300,6 +1311,7 @@ msgstr "Bekapcsolás"
 
 #: src/components/routes/system/charts/gpu-charts.tsx
 #: src/components/routes/system/charts/memory-charts.tsx
+#: src/components/routes/system/charts/npu-charts.tsx
 msgid "Precise utilization at the recorded time"
 msgstr "Pontos kihasználás a rögzített időpontban"
 
@@ -1550,6 +1562,11 @@ msgstr "Rendszer által használt swap terület"
 msgid "Swap Usage"
 msgstr "Swap használat"
 
+#: src/components/mode-toggle.tsx
+#: src/components/mode-toggle.tsx
+msgid "Switch theme"
+msgstr ""
+
 #: src/components/add-system.tsx
 #: src/components/alerts-history-columns.tsx
 #: src/components/containers-table/containers-table-columns.tsx
@@ -1659,8 +1676,8 @@ msgstr "E-mailben"
 
 #: src/components/mode-toggle.tsx
 #: src/components/mode-toggle.tsx
-msgid "Toggle theme"
-msgstr "Téma váltása"
+#~ msgid "Toggle theme"
+#~ msgstr "Téma váltása"
 
 #: src/components/add-system.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
@@ -1749,6 +1766,10 @@ msgid "Triggers when memory usage exceeds a threshold"
 msgstr "Riaszt, ha a memóriahasználat túllép egy küszöbértéket"
 
 #: src/lib/alerts.ts
+msgid "Triggers when NPU usage exceeds a threshold"
+msgstr ""
+
+#: src/lib/alerts.ts
 msgid "Triggers when status switches between up and down"
 msgstr "Riaszt, amikor a rendszer online állapota változik"
 
@@ -1823,6 +1844,9 @@ msgstr "Üzemidő"
 #: src/components/routes/system/charts/gpu-charts.tsx
 #: src/components/routes/system/charts/gpu-charts.tsx
 #: src/components/routes/system/charts/gpu-charts.tsx
+#: src/components/routes/system/charts/npu-charts.tsx
+#: src/components/routes/system/charts/npu-charts.tsx
+#: src/components/routes/system/charts/npu-charts.tsx
 #: src/components/routes/system/cpu-sheet.tsx
 msgid "Usage"
 msgstr "Használat"

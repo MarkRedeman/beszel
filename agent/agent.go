@@ -40,6 +40,7 @@ type Agent struct {
 	systemDetails             system.Details                                        // Host system details (static, once-per-connection)
 	detailsDirty              bool                                                  // Whether system details have changed and need to be resent
 	gpuManager                *GPUManager                                           // Manages GPU data
+	npuManager                *NPUManager                                           // Manages NPU data
 	cache                     *systemDataCache                                      // Cache for system stats based on cache time
 	connectionManager         *ConnectionManager                                    // Channel to signal connection events
 	handlerRegistry           *HandlerRegistry                                      // Registry for routing incoming messages
@@ -141,6 +142,12 @@ func NewAgent(dataDir ...string) (agent *Agent, err error) {
 	agent.gpuManager, err = NewGPUManager()
 	if err != nil {
 		slog.Debug("GPU", "err", err)
+	}
+
+	// initialize NPU manager
+	agent.npuManager, err = NewNPUManager()
+	if err != nil {
+		slog.Debug("NPU", "err", err)
 	}
 
 	// if debugging, print stats

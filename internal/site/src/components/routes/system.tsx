@@ -1,7 +1,7 @@
 import { memo, useState } from "react"
 import { Trans } from "@lingui/react/macro"
 import { compareSemVer, parseSemVer } from "@/lib/utils"
-import type { GPUData } from "@/types"
+import type { GPUData, NPUData } from "@/types"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import InfoBar from "./system/info-bar"
 import { useSystemData } from "./system/use-system-data"
@@ -11,10 +11,12 @@ import { RootDiskCharts, ExtraFsCharts } from "./system/charts/disk-charts"
 import { BandwidthChart, ContainerNetworkChart } from "./system/charts/network-charts"
 import { TemperatureChart, BatteryChart } from "./system/charts/sensor-charts"
 import { GpuPowerChart, GpuDetailCharts } from "./system/charts/gpu-charts"
+import { NpuDetailCharts } from "./system/charts/npu-charts"
 import { LazyContainersTable, LazySmartTable, LazySystemdTable } from "./system/lazy-tables"
 import { LoadAverageChart } from "./system/charts/load-average-chart"
 import { ContainerIcon, CpuIcon, HardDriveIcon, TerminalSquareIcon } from "lucide-react"
 import { GpuIcon } from "../ui/icons"
+import { NpuIcon } from "../ui/icons"
 import SystemdTable from "../systemd-table/systemd-table"
 import ContainersTable from "../containers-table/containers-table"
 
@@ -48,6 +50,8 @@ export default memo(function SystemDetail({ id }: { id: string }) {
 		hasGpuData,
 		hasGpuEnginesData,
 		hasGpuPowerData,
+		lastNpus,
+		hasNpuData,
 	} = systemData
 
 	// extra margin to add to bottom of page, specifically for temperature chart,
@@ -63,10 +67,12 @@ export default memo(function SystemDetail({ id }: { id: string }) {
 	const hasContainersTable = hasContainers && compareSemVer(chartData.agentVersion, SEMVER_0_14_0) >= 0
 	const hasSystemd = system.info.sv
 	const hasGpu = hasGpuData || hasGpuPowerData
+	const hasNpu = hasNpuData
 
 	// keep tabsRef in sync for keyboard navigation
 	const tabs = ["core", "disk"]
 	if (hasGpu) tabs.push("gpu")
+	if (hasNpu) tabs.push("npu")
 	if (hasContainers) tabs.push("containers")
 	if (hasSystemd) tabs.push("services")
 	tabsRef.current = tabs
@@ -138,6 +144,15 @@ export default memo(function SystemDetail({ id }: { id: string }) {
 					/>
 				)}
 
+				{hasNpuData && lastNpus && (
+					<NpuDetailCharts
+						chartData={chartData}
+						grid={grid}
+						dataEmpty={dataEmpty}
+						lastNpus={lastNpus as Record<string, NPUData>}
+					/>
+				)}
+
 				<ExtraFsCharts systemData={systemData} />
 
 				{maybeHasSmartData && <LazySmartTable systemId={system.id} />}
@@ -165,6 +180,12 @@ export default memo(function SystemDetail({ id }: { id: string }) {
 						<TabsTrigger value="gpu" className="w-full flex items-center gap-2">
 							<GpuIcon className="size-3.5" />
 							<Trans>GPU</Trans>
+						</TabsTrigger>
+					)}
+					{hasNpu && (
+						<TabsTrigger value="npu" className="w-full flex items-center gap-2">
+							<NpuIcon className="size-3.5" />
+							<Trans>NPU</Trans>
 						</TabsTrigger>
 					)}
 					{hasContainers && (
@@ -218,6 +239,19 @@ export default memo(function SystemDetail({ id }: { id: string }) {
 								dataEmpty={dataEmpty}
 								lastGpus={lastGpus as Record<string, GPUData>}
 								hasGpuEnginesData={hasGpuEnginesData}
+							/>
+						)}
+					</TabsContent>
+				)}
+
+				{hasNpu && (
+					<TabsContent value="npu" forceMount className={activeTab === "npu" ? "contents" : "hidden"}>
+						{hasNpuData && lastNpus && (
+							<NpuDetailCharts
+								chartData={chartData}
+								grid={grid}
+								dataEmpty={dataEmpty}
+								lastNpus={lastNpus as Record<string, NPUData>}
 							/>
 						)}
 					</TabsContent>

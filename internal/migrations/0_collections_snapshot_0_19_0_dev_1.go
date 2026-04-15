@@ -76,6 +76,7 @@ func init() {
 					"Temperature",
 					"Bandwidth",
 					"GPU",
+					"NPU",
 					"LoadAvg1",
 					"LoadAvg5",
 					"LoadAvg15",

@@ -1,7 +1,7 @@
 import { t } from "@lingui/core/macro"
 import { CpuIcon, HardDriveIcon, MemoryStickIcon, ServerIcon } from "lucide-react"
 import type { RecordSubscription } from "pocketbase"
-import { EthernetIcon, GpuIcon } from "@/components/ui/icons"
+import { EthernetIcon, GpuIcon, NpuIcon } from "@/components/ui/icons"
 import { $alerts } from "@/lib/stores"
 import type { AlertInfo, AlertRecord } from "@/types"
 import { pb } from "./api"
@@ -47,6 +47,12 @@ export const alertInfo: Record<string, AlertInfo> = {
 		unit: "%",
 		icon: GpuIcon,
 		desc: () => t`Triggers when GPU usage exceeds a threshold`,
+	},
+	NPU: {
+		name: () => t`NPU Usage`,
+		unit: "%",
+		icon: NpuIcon,
+		desc: () => t`Triggers when NPU usage exceeds a threshold`,
 	},
 	Temperature: {
 		name: () => t`Temperature`,

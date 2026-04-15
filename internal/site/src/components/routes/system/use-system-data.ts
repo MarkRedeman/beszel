@@ -295,6 +295,7 @@ export function useSystemData(id: string) {
 	const showMax = maxValues && isLongerChart
 	const dataEmpty = !chartLoading && chartData.systemStats.length === 0
 	const lastGpus = systemStats.at(-1)?.stats?.g
+	const lastNpus = systemStats.at(-1)?.stats?.npu
 	const isPodman = details?.podman ?? system.info?.p ?? false
 
 	let hasGpuData = false
@@ -317,6 +318,8 @@ export function useSystemData(id: string) {
 			}
 		}
 	}
+
+	const hasNpuData = lastNpus ? Object.keys(lastNpus).length > 0 : false
 
 	return {
 		system,
@@ -342,5 +345,7 @@ export function useSystemData(id: string) {
 		hasGpuData,
 		hasGpuEnginesData,
 		hasGpuPowerData,
+		lastNpus,
+		hasNpuData,
 	}
 }

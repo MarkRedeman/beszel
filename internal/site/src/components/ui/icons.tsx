@@ -122,6 +122,17 @@ export function GpuIcon(props: SVGProps<SVGSVGElement>) {
 	)
 }
 
+// NPU icon (chip with neural-network style connections)
+export function NpuIcon(props: SVGProps<SVGSVGElement>) {
+	return (
+		<svg viewBox="0 0 24 24" {...props} stroke="currentColor" fill="none" strokeWidth="2">
+			<rect x="6" y="6" width="12" height="12" rx="2" />
+			<path d="M9 1v5m6-5v5m-6 12v5m6-5v5M1 9h5m12 0h5M1 15h5m12 0h5" />
+			<circle cx="12" cy="12" r="2" />
+		</svg>
+	)
+}
+
 // Remix icons (Apache 2.0) https://github.com/Remix-Design/RemixIcon/blob/master/License
 export function HourglassIcon(props: SVGProps<SVGSVGElement>) {
 	return (

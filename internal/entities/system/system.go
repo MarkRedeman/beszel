@@ -35,6 +35,7 @@ type Stats struct {
 	Temperatures   map[string]float64  `json:"t,omitempty" cbor:"20,keyasint,omitempty"`
 	ExtraFs        map[string]*FsStats `json:"efs,omitempty" cbor:"21,keyasint,omitempty"`
 	GPUData        map[string]GPUData  `json:"g,omitempty" cbor:"22,keyasint,omitempty"`
+	NPUData        map[string]NPUData  `json:"npu,omitempty" cbor:"36,keyasint,omitempty"`
 	// LoadAvg1       float64             `json:"l1,omitempty" cbor:"23,keyasint,omitempty"`
 	// LoadAvg5       float64             `json:"l5,omitempty" cbor:"24,keyasint,omitempty"`
 	// LoadAvg15      float64             `json:"l15,omitempty" cbor:"25,keyasint,omitempty"`
@@ -79,6 +80,15 @@ type GPUData struct {
 	Count       float64            `json:"-"`
 	Engines     map[string]float64 `json:"e,omitempty" cbor:"5,keyasint,omitempty"`
 	PowerPkg    float64            `json:"pp,omitempty" cbor:"6,keyasint,omitempty"`
+}
+
+type NPUData struct {
+	Name        string  `json:"n" cbor:"0,keyasint"`
+	Temperature float64 `json:"-"`
+	MemoryUsed  float64 `json:"mu,omitempty,omitzero" cbor:"1,keyasint,omitempty,omitzero"`
+	MemoryTotal float64 `json:"mt,omitempty,omitzero" cbor:"2,keyasint,omitempty,omitzero"`
+	Usage       float64 `json:"u" cbor:"3,keyasint,omitempty"`
+	Count       float64 `json:"-"`
 }
 
 type FsStats struct {
@@ -143,6 +153,7 @@ type Info struct {
 	AgentVersion  string  `json:"v" cbor:"10,keyasint"`
 	Podman        bool    `json:"p,omitempty" cbor:"11,keyasint,omitempty"` // deprecated - moved to Details struct
 	GpuPct        float64 `json:"g,omitempty" cbor:"12,keyasint,omitempty"`
+	NpuPct        float64 `json:"np,omitempty" cbor:"24,keyasint,omitempty"`
 	DashboardTemp float64 `json:"dt,omitempty" cbor:"13,keyasint,omitempty"`
 	Os            Os      `json:"os,omitempty" cbor:"14,keyasint,omitempty"` // deprecated - moved to Details struct
 	// LoadAvg1       float64 `json:"l1,omitempty" cbor:"15,keyasint,omitempty"`  // deprecated - use `la` array instead

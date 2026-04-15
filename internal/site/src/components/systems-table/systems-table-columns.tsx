@@ -65,6 +65,7 @@ import {
 	EthernetIcon,
 	GpuIcon,
 	HourglassIcon,
+	NpuIcon,
 	ThermometerIcon,
 	WebSocketIcon,
 	BatteryHighIcon,
@@ -195,6 +196,14 @@ export function SystemsTableColumns(viewMode: "table" | "grid"): ColumnDef<Syste
 			name: () => "GPU",
 			cell: TableCellWithMeter,
 			Icon: GpuIcon,
+			header: sortableHeader,
+		},
+		{
+			accessorFn: ({ info }) => info.np || undefined,
+			id: "npu",
+			name: () => "NPU",
+			cell: TableCellWithMeter,
+			Icon: NpuIcon,
 			header: sortableHeader,
 		},
 		{
